@@ -11,3 +11,6 @@
 #chillName{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 /* bỏ chat và giao việc */
 #btnBossChat,#chatPanel,#taskToast,#insViewTasks,#insAssignTask,#insBossPanel{display:none!important}
+.note{position:absolute;z-index:5;font-style:normal;font-weight:700;pointer-events:none;text-shadow:0 0 6px #fff;animation:2.4s ease-out forwards}
+@keyframes noteL{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(-18px,-22px)}60%{transform:translate(6px,-60px) rotate(12deg)}100%{opacity:0;transform:translate(-20px,-105px) rotate(-14deg)}}
+@keyframes noteR{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(18px,-22px)}60%{transform:translate(-6px,-60px) rotate(-12deg)}100%{opacity:0;transform:translate(20px,-105px) rotate(14deg)}}
