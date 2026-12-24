@@ -1,16 +1,6 @@
-Bear Office – iPhone 7 Plus / iOS 15 compatibility patch
-
-This patch keeps the original Three.js 3D scene. It pins Three.js to r160.1,
-which retains the WebGL1 compatibility path, and applies lighter renderer
-settings only on iPhone/iPad. Desktop renderer settings are unchanged.
-
-IMPORTANT: GitHub Pages serves the built dist/ files, so source changes alone
-will not change the live site.
-
-From this project folder run:
-  npm install
-  npm run build
-
-Then commit/upload the regenerated dist/ folder (and package.json) to GitHub.
-Do not upload only src/main.js. Test on the iPhone after the Pages deployment
-finishes; no physical iPhone test has been performed for this patch.
+Sửa cho iPhone 7 Plus / iOS 15:
+- assets/index-ios15.js: bản đang chạy, chuyển sang cú pháp Safari 15
+- index.html: thêm roundRect cho iOS < 16
+- assets/office-ui.*: xử lý <dialog> trên iOS < 15.4
+Đã cập nhật cả thư mục gốc và dist/. Không cần npm run build.
+LƯU Ý: src/ đang cũ hơn bản chạy, build lại từ src/ sẽ mất tính năng và mất bản sửa.
