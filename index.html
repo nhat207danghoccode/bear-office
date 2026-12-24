@@ -2,7 +2,7 @@
 <html lang="vi">
   <head>
 <script>
-window.boLow = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+window.boLow = /[?&]lite/.test(location.search); // thêm ?lite nếu máy giật
 window.boReady = false;
 (function(){
  if(!window.ResizeObserver){window.ResizeObserver=function(cb){this.observe=function(){window.addEventListener('resize',cb);};this.disconnect=function(){};};}
@@ -18,12 +18,12 @@ window.boReady = false;
 P.roundRect=function(x,y,w,h,r){r=Math.min(Number(Array.isArray(r)?r[0]:r)||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};})();
 </script>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Bear Office · v0.4.0 AI Agent Workspace</title>
-    <script type="module" crossorigin src="./assets/index-ios15.js"></script>
+    <script type="module" crossorigin src="./assets/index-hd.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CyNjf7f7.css">
-  <link rel="stylesheet" href="./assets/office-ui.css?v=ios15">
-    <script defer src="./assets/office-ui.js?v=ios15"></script>
+  <link rel="stylesheet" href="./assets/office-ui.css?v=hd1">
+    <script defer src="./assets/office-ui.js?v=hd1"></script>
   </head>
   <body>
     <div id="app">
@@ -57,10 +57,10 @@ P.roundRect=function(x,y,w,h,r){r=Math.min(Number(Array.isArray(r)?r[0]:r)||0,w/
         <div class="topbar-actions">
           <div class="mode-switch">
             <button class="mode-btn active" id="btnModeOffice" title="Xem toàn cảnh văn phòng">
-              <span class="ic">🏢</span><span>Văn<br />phòng</span>
+              <span class="ic">🏢</span><span>Văn <br />phòng</span>
             </button>
             <button class="mode-btn" id="btnModeChars" title="Xem & chọn nhân vật">
-              <span class="ic">🐻</span><span>Xem<br />nhân vật</span>
+              <span class="ic">🐻</span><span>Xem <br />nhân vật</span>
             </button>
           </div>
 
