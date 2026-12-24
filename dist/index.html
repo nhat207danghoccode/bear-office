@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bear Office · v0.4.0 AI Agent Workspace</title>
+    <script type="module" crossorigin src="/assets/index-CH7JhYJS.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CyNjf7f7.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-avatar" title="Bear Office">
+            <span class="bear-face-mini">
+              <i class="ear l"></i><i class="ear r"></i>
+              <i class="eye l"></i><i class="eye r"></i>
+              <i class="blush l"></i><i class="blush r"></i>
+              <i class="nose"></i>
+            </span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Bear<br />Office</div>
+          </div>
+          <div class="pill pill-version">v0.4.0 · AI Agent<br />Workspace</div>
+          <div class="pill pill-api" id="apiBadge">
+            <span id="apiBadgeText">AI: Demo<br />Mode</span>
+            <span class="dot-live"></span>
+          </div>
+          <div class="pill pill-clock">
+            <span id="liveClock">09:20 | Thứ Năm, 24/12/2026</span>
+            <span class="sep">·</span>
+            <span id="dayPeriod">Buổi sáng ☀️</span>
+            <span class="status-green">LUÔN HOẠT ĐỘNG</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnModeOffice" title="Xem toàn cảnh văn phòng">
+              <span class="ic">🏢</span><span>Văn<br />phòng</span>
+            </button>
+            <button class="mode-btn" id="btnModeChars" title="Xem & chọn nhân vật">
+              <span class="ic">🐻</span><span>Xem<br />nhân vật</span>
+            </button>
+          </div>
+
+          <button class="btn-pink" id="btnBossChat">
+            <span class="ic">💬</span> Boss
+          </button>
+          <button class="btn-ghost" id="btnAISettings">
+            <span class="ic">🤖</span> Cài đặt AI
+          </button>
+          <button class="icon-btn" id="btnResetRoom" title="Đưa tất cả gấu về bàn làm việc">↻</button>
+          <button class="icon-btn" id="btnQuickSettings" title="Cài đặt hiển thị">⚙</button>
+          <button class="icon-btn" id="btnTopFullscreen" title="Toàn màn hình">⛶</button>
+        </div>
+      </header>
+
+      <!-- Main Workspace Body -->
+      <main class="workspace">
+        <!-- 3D Viewport Area -->
+        <section class="viewport-wrap" id="viewportWrap">
+          <canvas id="sceneCanvas"></canvas>
+
+          <!-- Speech Bubbles Overlay (screen-projected from 3D bear heads) -->
+          <div id="bubblesLayer" class="bubbles-layer"></div>
+
+          <!-- Floating 3D Control Toolbar -->
+          <div class="float-toolbar" id="floatToolbar">
+            <button class="tb-close" id="btnToggleToolbar" title="Thu gọn thanh công cụ">×</button>
+            <button class="tb-btn tb-autolife active" id="btnAutoLife">
+              <span class="chk">✓</span> Auto Life
+            </button>
+            <button class="tb-btn" id="btnPause">⏸ Tạm dừng</button>
+            <div class="speed-group">
+              <button class="spd-btn" data-speed="0.5">0.5×</button>
+              <button class="spd-btn active" data-speed="1">1×</button>
+              <button class="spd-btn" data-speed="2">2×</button>
+            </div>
+            <button class="tb-btn" id="btnScreenshot">📷 Chụp ảnh</button>
+            <button class="tb-btn" id="btnCamDefault">🎥 Camera mặc định</button>
+            <select class="tb-select" id="camPresetSelect" title="Góc nhìn camera">
+              <option value="overview">Góc nhìn...</option>
+              <option value="overview">Toàn cảnh văn phòng</option>
+              <option value="boss">Bàn Boss</option>
+              <option value="seo_it">Bàn SEO &amp; IT</option>
+              <option value="content">Bàn Content</option>
+              <option value="social">Bàn Social</option>
+              <option value="sofa">Khu sofa nghỉ ngơi</option>
+              <option value="pantry">Quầy pha cà phê</option>
+            </select>
+            <button class="tb-btn" id="btnFullscreen">⛶ Toàn màn hình</button>
+            <span class="fps-chip" id="fpsCounter">60 FPS</span>
+          </div>
+          <button class="tb-reopen hidden" id="btnReopenToolbar" title="Mở thanh công cụ">🎛</button>
+
+          <!-- Character Inspector Card (floating inside viewport) -->
+          <aside class="inspector-card hidden" id="inspectorCard"></aside>
+
+          <!-- Bottom Hint Pill -->
+          <div class="bottom-hint">
+            Bấm vào một bé gấu để xem thông tin · Chuột trái xoay · Lăn chuột zoom · Chuột phải kéo
+          </div>
+
+          <!-- Bottom-right Task Status Toast -->
+          <div class="task-toast hidden" id="taskToast">
+            <span class="toast-dot"></span>
+            <span id="taskToastText"><b>Boss</b> 1 nhiệm vụ đang chạy</span>
+            <button class="toast-close" id="btnCloseToast">×</button>
+          </div>
+        </section>
+
+        <!-- Right-Side Boss / Agent Chat Panel -->
+        <aside class="chat-panel hidden" id="chatPanel"></aside>
+      </main>
+
+      <!-- AI Settings Modal -->
+      <div class="modal-backdrop hidden" id="settingsModal">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div class="modal-title">🤖 Cài đặt AI · Bear Office</div>
+            <button class="icon-btn-sm" id="btnCloseSettings">×</button>
+          </div>
+          <div class="modal-body">
+            <label class="form-label">Chế độ hoạt động</label>
+            <div class="radio-row">
+              <label class="radio-pill">
+                <input type="radio" name="aiMode" value="demo" checked />
+                <span>Demo cục bộ (Miễn phí · Phản hồi tức thì)</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="aiMode" value="claude" />
+                <span>Claude API (Tùy chọn)</span>
+              </label>
+            </div>
+            <div id="apiKeyGroup" class="hidden">
+              <label class="form-label">Model hiển thị</label>
+              <select class="form-input" id="cfgModel">
+                <option value="Claude Sonnet 4">Claude Sonnet 4</option>
+                <option value="Claude Opus 4">Claude Opus 4</option>
+                <option value="Claude Haiku 3.5">Claude Haiku 3.5</option>
+              </select>
+              <label class="form-label">Anthropic API Key (lưu cục bộ trên trình duyệt)</label>
+              <input class="form-input" type="password" id="cfgApiKey" placeholder="sk-ant-..." />
+              <div class="form-hint">Lưu ý: Gọi API trực tiếp từ trình duyệt có thể bị chặn CORS nếu không qua proxy cục bộ; chế độ Demo hoạt động đầy đủ ngoại tuyến.</div>
+            </div>
+            <label class="form-label">Hiệu ứng ánh sáng</label>
+            <label class="check-line">
+              <input type="checkbox" id="cfgDust" checked /> Bụi nắng &amp; tia sáng cửa sổ
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="cfgShadows" checked /> Bóng đổ mềm (Soft Shadows)
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="cfgAutoChat" checked /> Nhân vật tự trò chuyện khi Auto Life
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-ghost" id="btnCancelSettings">Đóng</button>
+            <button class="btn-pink" id="btnSaveSettings">Lưu cài đặt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Character Picker Bar (shown in "Xem nhân vật" mode) -->
+      <div class="char-picker hidden" id="charPicker"></div>
+    </div>
+
+  </body>
+</html>
