@@ -21,15 +21,15 @@ const bubblesLayer = document.getElementById('bubblesLayer');
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
-  antialias: true,
+  antialias: !window.boLow,
   alpha: true,
-  preserveDrawingBuffer: true
+  preserveDrawingBuffer: !window.boLow
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(window.boLow ? 1 : Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.06;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !window.boLow;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
@@ -38,7 +38,7 @@ scene.background = new THREE.Color(0xcdeee6);
 
 // Soft studio IBL reflections
 const pmrem = new THREE.PMREMGenerator(renderer);
-const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const envTex = window.boLow ? null : pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environment = envTex;
 scene.environmentIntensity = 0.42;
 
@@ -63,7 +63,7 @@ scene.add(hemiLight);
 const sunLight = new THREE.DirectionalLight(0xfff0cf, 2.05);
 sunLight.position.set(11, 14, 7.5);
 sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.mapSize.set(window.boLow ? 512 : 2048, window.boLow ? 512 : 2048);
 sunLight.shadow.camera.near = 2;
 sunLight.shadow.camera.far = 42;
 sunLight.shadow.camera.left = -12;
@@ -595,3 +595,5 @@ function animate(now) {
 }
 
 requestAnimationFrame(animate);
+
+window.boReady = true;
