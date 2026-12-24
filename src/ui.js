@@ -271,8 +271,8 @@ function renderTaskCardHtml(t) {
         <div><b>${escapeHtml(t.owner)}</b>: ${escapeHtml(t.title)}</div>
       </div>
       <div class="tc-actions">
-        <span class="tc-btn">📄 Chi tiết</span>
-        <span class="tc-btn">🗂 Thư mục</span>
+        <button class="tc-btn" data-task-result="${t.id}">Chi tiết</button>
+        
       </div>
     </div>
   `;

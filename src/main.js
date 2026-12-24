@@ -261,7 +261,7 @@ const callbacks = {
     const taskObj = {
       id: taskId,
       status: 'running',
-      cost: `$0.0${(Math.floor(20 + Math.random() * 55))}`,
+      cost: 'Demo',
       owner: assignee.name,
       title: text.slice(0, 56),
       channel,
@@ -285,7 +285,7 @@ const callbacks = {
         assignee.expressionLabel = 'Vui vẻ';
       }, 900);
       setTimeout(() => {
-        showBubble(assigneeId, 'Đang tạo file... 📄', 3.4);
+        showBubble(assigneeId, 'Đang mô phỏng xử lý...', 3.4);
         assignee.action = 'typing';
         assignee.actionLabel = 'Gõ phím';
       }, 3600);
@@ -294,7 +294,7 @@ const callbacks = {
     }
 
     // Optional live Claude API reply if user configured one, otherwise instant smart local simulation
-    const replyText = await generateReply(text, assignee, state);
+    const replyText = await simulateWork(text, assignee, state, taskObj);
     state.messages.push({ role: 'ai', sender: 'Boss', html: replyText });
     renderChatPanel(state, bears, callbacks);
     renderInspector(state, bears, callbacks);
@@ -317,37 +317,26 @@ const callbacks = {
   }
 };
 
-async function generateReply(text, assignee, st) {
-  if (st.settings.aiMode === 'claude' && st.settings.apiKey.trim()) {
-    try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-api-key': st.settings.apiKey.trim(),
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
-          model: 'claude-3-5-sonnet-latest',
-          max_tokens: 450,
-          system: 'Bạn là Boss — trưởng phòng gấu đáng yêu của Bear Office. Trả lời ngắn gọn, thân thiện bằng tiếng Việt.',
-          messages: [{ role: 'user', content: text }]
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const out = data.content?.[0]?.text || 'Đã nhận nhiệm vụ!';
-        return `<b>Boss</b>: ${out.replace(/\n/g, '<br/>')}`;
-      }
-    } catch {
-      // Fall back gracefully to local demo simulation
-    }
+async function simulateWork(text, bear, state, task) {
+  const q = String(text).toLowerCase();
+  let lines;
+  if (/villa/.test(q) && /từ khóa|keyword|seo/.test(q)) {
+    lines = ['Thuê villa Đà Nẵng sát biển – tìm chỗ ở', 'Villa Đà Nẵng cho nhóm 10 người – so sánh sức chứa', 'Giá thuê villa Đà Nẵng – tham khảo ngân sách', 'Villa Đà Nẵng có hồ bơi – lọc tiện nghi', 'Villa Đà Nẵng gần sân bay – tìm vị trí', 'Kinh nghiệm thuê villa Đà Nẵng – tìm hướng dẫn', 'Villa Đà Nẵng tổ chức tiệc – tìm địa điểm sự kiện', 'Villa Đà Nẵng cho gia đình có trẻ nhỏ – chọn tiện ích', 'Villa Đà Nẵng cho thuê dài hạn – tìm hợp đồng', 'Villa Đà Nẵng hủy phòng miễn phí – tìm chính sách'];
+  } else if (bear.id === 'seo') {
+    lines = ['Bản mô phỏng SEO: ' + text, '1. Xác định chủ đề và đối tượng tìm kiếm.', '2. Nhóm từ khóa theo ý định tìm kiếm.', '3. Kiểm tra trùng lặp và đối chiếu dữ liệu thực tế.', 'Chưa truy cập công cụ nghiên cứu từ khóa.'];
+  } else if (bear.id === 'social' || bear.id === 'content') {
+    lines = ['Bản nháp nội dung cho yêu cầu: ' + text, 'Mở đầu: Bạn đang tìm một trải nghiệm đáng nhớ?', 'Nội dung: Giới thiệu điểm nổi bật, lợi ích và thông tin cần thiết.', 'Kêu gọi hành động: Nhắn tin để được tư vấn thêm.', 'Cần bổ sung thông tin thực tế trước khi đăng.'];
+  } else if (bear.id === 'it') {
+    lines = ['Kế hoạch xử lý: ' + text, '1. Xác định yêu cầu và tái hiện vấn đề.', '2. Kiểm tra đầu vào, lỗi và các thành phần liên quan.', '3. Đề xuất bản sửa, kiểm thử và xác nhận kết quả.', 'Chưa có mã nguồn hoặc môi trường thực thi để áp dụng bản sửa.'];
+  } else {
+    lines = ['Đề xuất xử lý: ' + text, '1. Xác định mục tiêu và dữ liệu cần có.', '2. Chia nhỏ công việc và lập danh sách kiểm tra.', '3. Tổng hợp kết quả, rà soát và bàn giao.', 'Cần dữ liệu thực tế để hoàn tất ngoài mô phỏng.'];
   }
-  return `<b>Boss</b>: Đã giao nhiệm vụ cho <b>${assignee.emoji} ${assignee.name}</b> xử lý ngay rồi nha sếp!<br/>
-    • <b>Trạng thái:</b> Đang chạy trực tiếp trong văn phòng 3D<br/>
-    • <b>Yêu cầu:</b> <i>"${text.replace(/</g, '&lt;')}"</i><br/>
-    Khi hoàn tất ${assignee.name} sẽ báo ngay trên bong bóng chat 3D nhé!`;
+  const result = 'KẾT QUẢ MÔ PHỎNG · ' + bear.name + '\n' + lines.map((x,i) => (i+1) + '. ' + x).join('\n') + '\nChỉ là bản mô phỏng cục bộ; chưa tìm kiếm hay thực hiện tác vụ bên ngoài.';
+  task.result = result;
+  window.bearTaskResults = window.bearTaskResults || {};
+  window.bearTaskResults[task.id] = result;
+  const safe = result.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  return '<b>' + bear.name + ' · Kết quả mô phỏng</b><br>' + safe;
 }
 
 // ============= RAYCASTING CLICK-TO-SELECT =============
@@ -517,7 +506,7 @@ document.getElementById('btnSaveSettings').onclick = () => {
 
 // Initial bubble greeting matching screenshot vibe!
 setTimeout(() => showBubble('seo', 'Dạ, để em xử lý nha!', 4.2), 1200);
-setTimeout(() => showBubble('social', 'Đang tạo file... 📄', 4.5), 3200);
+setTimeout(() => showBubble('social', 'Đang mô phỏng xử lý...', 4.5), 3200);
 
 // Clock & resize handling
 updateClockUI();
