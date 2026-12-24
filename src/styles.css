@@ -1055,3 +1055,64 @@ html, body {
   .pill-version, .pill-api { display: none; }
   .chat-panel { width: 300px; min-width: 280px; }
 }
+
+
+/* Bear Office — UI controls only (no scene or AI changes) */
+:root {
+  --ui-ink: #49354b;
+  --ui-accent: #c85c83;
+  --ui-line: #ead5df;
+  --ui-shadow: 0 3px 0 rgba(112, 65, 89, .10), 0 5px 14px rgba(91, 58, 79, .09);
+}
+button, select { font-family: inherit; }
+:where(.mode-btn,.btn-pink,.btn-ghost,.icon-btn,.icon-btn-sm,.tb-btn,.tb-close,.spd-btn,.tb-reopen,.ins-pill-btn,.ins-tab,.act-tile,.cp-chip,.tc-btn,.cp-send,.char-chip,.radio-pill,.modal-footer button) {
+  border-radius: 12px;
+  font-weight: 700;
+  transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+}
+:where(.btn-pink,.btn-ghost,.icon-btn,.tb-btn,.ins-pill-btn,.act-tile,.cp-send,.tc-btn,.char-chip) {
+  border: 1px solid var(--ui-line);
+  box-shadow: var(--ui-shadow);
+}
+.btn-pink, .cp-send {
+  background: linear-gradient(135deg, #db7398, #b95078);
+  color: white;
+  border-color: #c65d83;
+}
+.btn-ghost, .icon-btn, .icon-btn-sm, .tb-btn, .ins-pill-btn, .tc-btn, .char-chip {
+  background: linear-gradient(160deg, #fffefd, #fff1f5);
+  color: var(--ui-ink);
+}
+.mode-switch, .speed-group, .ins-tabs, .cp-tabs {
+  border: 1px solid var(--ui-line);
+  border-radius: 15px;
+  background: #fff7fa;
+  padding: 3px;
+}
+.mode-btn.active, .spd-btn.active, .ins-tab.active, .cp-chip.active,
+.ins-pill-btn.active-pink, .act-tile.active, .char-chip.active, .tb-autolife.active {
+  background: linear-gradient(135deg, #f9dce8, #eee2fa);
+  color: #793b63;
+  border-color: #dba4c0;
+  box-shadow: 0 2px 7px rgba(156, 83, 124, .18);
+}
+.tb-select, .cp-select, .ins-meta select, .form-input {
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background-color: #fffbfd;
+  color: var(--ui-ink);
+}
+:where(button,select):focus-visible {
+  outline: 2px solid #a4548b;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  :where(.mode-btn,.btn-pink,.btn-ghost,.icon-btn,.tb-btn,.spd-btn,.ins-pill-btn,.ins-tab,.act-tile,.cp-chip,.tc-btn,.cp-send,.char-chip):hover {
+    filter: brightness(1.035);
+    box-shadow: 0 5px 14px rgba(126, 72, 105, .19);
+  }
+}
+:where(button):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  :where(button,select) { transition: none; }
+}
