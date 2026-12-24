@@ -1,13 +1,23 @@
 <!doctype html>
 <html lang="vi">
   <head>
+<script>
+window.boLow = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+window.boReady = false;
+(function(){
+ if(!window.ResizeObserver){window.ResizeObserver=function(cb){this.observe=function(){window.addEventListener('resize',cb);};this.disconnect=function(){};};}
+ function warn(){if(window.boReady||document.getElementById('boMobileWarning'))return;var el=document.createElement('div');el.id='boMobileWarning';el.style.cssText='position:fixed;bottom:8px;left:5%;width:90%;z-index:99999;background:#fff4d9;color:#392c19;padding:12px;border-radius:10px;font:14px sans-serif;box-sizing:border-box';el.textContent='Không khởi tạo được 3D. Hãy bật WebGL, đóng bớt tab và tải lại trang. Safari cần hỗ trợ WebGL 2.';document.body.appendChild(el);}
+ window.addEventListener('error',function(e){if(!window.boReady && (e.message || (e.target && e.target.tagName==='SCRIPT'))) {if(document.body)warn();}},true);
+ window.addEventListener('load',function(){setTimeout(function(){if(!window.boReady)warn();},15000);});
+})();
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bear Office · v0.4.0 AI Agent Workspace</title>
-    <script type="module" crossorigin src="/assets/index-CH7JhYJS.js?v=svg2"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CyNjf7f7.css">
-  <link rel="stylesheet" href="./assets/office-ui.css?v=svg2">
-    <script defer src="./assets/office-ui.js?v=svg2"></script>
+    <script type="module" crossorigin src="./assets/index-CH7JhYJS.js?v=mobile1"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CyNjf7f7.css">
+  <link rel="stylesheet" href="./assets/office-ui.css?v=mobile1">
+    <script defer src="./assets/office-ui.js?v=mobile1"></script>
   </head>
   <body>
     <div id="app">
